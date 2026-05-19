@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ôn tập trắc nghiệm Triết Học Mác Lenin Chương 2</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #111827;
+            --surface-soft: #1f2937;
+            --primary: #38bdf8;
+            --primary-dark: #0ea5e9;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --accent: #22c55e;
+            --danger: #fb7185;
+            --border: rgba(148, 163, 184, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, rgba(56, 189, 248, 0.12), transparent 32%),
+                        linear-gradient(180deg, #020617 0%, #0f172a 100%);
+            color: var(--text);
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .quiz-shell {
+            width: min(100%, 980px);
+            background: rgba(15, 23, 42, 0.96);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 0 32px 60px rgba(15, 23, 42, 0.45);
+            overflow: hidden;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 1.5rem;
+            padding: 40px;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 4vw, 3.25rem);
+            line-height: 1.05;
+            margin: 0;
+        }
+
+        .hero-copy {
+            max-width: 40rem;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .meta-pill {
+            display: inline-flex;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .hero-card {
+            position: relative;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.8));
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            min-height: 320px;
+        }
+
+        .hero-card h3 {
+            margin: 0 0 16px;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .hero-card p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .quiz-card {
+            padding: 32px 40px 40px;
+            display: grid;
+            gap: 32px;
+        }
+
+        .status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .progress {
+            width: 100%;
+            height: 12px;
+            background: rgba(148, 163, 184, 0.12);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 28px;
+            display: grid;
+            gap: 24px;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .question-number {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        .question-text {
+            margin: 0;
+            font-size: 1.5rem;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: grid;
+            gap: 14px;
+        }
+
+        .option {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 16px;
+            align-items: center;
+            padding: 18px 20px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .option:hover {
+            transform: translateY(-1px);
+            border-color: rgba(56, 189, 248, 0.4);
+            background: rgba(56, 189, 248, 0.08);
+        }
+
+        .option input {
+            accent-color: #38bdf8;
+            width: 1.2rem;
+            height: 1.2rem;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .option-label {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .quiz-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 14px 22px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 18px 35px rgba(56, 189, 248, 0.16);
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+            color: #0f172a;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        .score-card {
+            display: grid;
+            gap: 14px;
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0.15), rgba(15, 23, 42, 0.85));
+            border-radius: 22px;
+            padding: 24px;
+            border: 1px solid rgba(56, 189, 248, 0.18);
+        }
+
+        .score-card strong {
+            color: var(--accent);
+        }
+
+        .footer {
+            padding: 24px 40px 32px;
+            color: var(--muted);
+            font-size: 0.95rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+            background: rgba(15, 23, 42, 0.72);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+            font-size: 0.92rem;
+        }
+
+        .badge::before {
+            content: "●";
+            color: var(--primary);
+            font-size: 0.75rem;
+        }
+
+        .result-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 12px;
+        }
+
+        .result-item {
+            padding: 16px 18px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            display: grid;
+            gap: 6px;
+            line-height: 1.5;
+        }
+
+        .result-item.correct {
+            border-color: rgba(34, 197, 94, 0.35);
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        .result-item.wrong {
+            border-color: rgba(251, 113, 133, 0.35);
+            background: rgba(251, 113, 133, 0.1);
+        }
+
+        .result-item .result-title {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .result-item .result-status {
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .result-status em {
+            color: var(--danger);
+            font-style: normal;
+        }
+        
+        .result-status strong {
+            color: var(--accent);
+        }
+
+        .settings-container {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            margin: 20px 0;
+        }
+
+        .setting-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 1.05rem;
+        }
+
+        .setting-label input {
+            accent-color: var(--primary);
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 24px;
+            }
+            .hero-card {
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .quiz-card {
+                padding: 24px;
+            }
+            .hero {
+                gap: 1rem;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="quiz-shell">
+        <section class="hero">
+            <div class="hero-left">
+                <div class="hero-title">Ôn tập trắc nghiệm Triết Học Mác Lenin Chương 2</div>
+                <p class="hero-copy">Giao diện trang thi trắc nghiệm giúp học viên luyện tập nhanh, theo dõi tiến trình và nhận phân tích kết quả chi tiết ở cuối bài.</p>
+                <div class="hero-meta">
+                    <span class="meta-pill" id="question-count-badge">Đang tải...</span>
+                    <span class="meta-pill">Không giới hạn thời gian</span>
+                    <span class="meta-pill">Chủ đề: Triết học</span>
+                </div>
+            </div>
+            <aside class="hero-card">
+                <h3>Hướng dẫn</h3>
+                <p>Chọn một đáp án cho mỗi câu. Kết quả đúng/sai sẽ được giấu kín để đảm bảo tính khách quan. Sau khi hoàn thành, nhấn "Nộp bài" để xem tổng điểm và chi tiết lỗi sai của bạn.</p>
+            </aside>
+        </section>
+
+        <section id="start-screen" class="quiz-card">
+            <div style="text-align: center;">
+                <h2>Cài đặt bài thi</h2>
+                <p style="color: var(--muted); margin-bottom: 10px;">Chọn chế độ trộn đề để tăng hiệu quả ghi nhớ kiến thức.</p>
+                
+                <div class="settings-container">
+                    <label class="setting-label">
+                        <input type="checkbox" id="shuffle-questions" checked>
+                        Đảo lộn ngẫu nhiên thứ tự các CÂU HỎI
+                    </label>
+                    <label class="setting-label">
+                        <input type="checkbox" id="shuffle-choices" checked>
+                        Đảo lộn ngẫu nhiên thứ tự các ĐÁP ÁN (A, B, C, D)
+                    </label>
+                </div>
+                
+                <button id="start-quiz-btn" class="btn btn-primary" style="margin-top: 10px; font-size: 1.1rem; padding: 16px 32px;">Bắt đầu làm bài</button>
+            </div>
+        </section>
+
+        <section id="quiz-screen" class="quiz-card" style="display: none;">
+            <div class="status-bar">
+                <div id="status-question" class="question-number">Câu 1 / ...</div>
+                <div class="progress" aria-label="Tiến trình làm bài">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <div class="question-header">
+                    <span id="question-number" class="question-number">Câu hỏi 1</span>
+                </div>
+                <h2 id="question-text" class="question-text">Đang tải...</h2>
+                <div id="options" class="options"></div>
+            </div>
+
+            <div class="quiz-actions">
+                <button id="prev-btn" class="btn btn-secondary">Câu trước</button>
+                <button id="next-btn" class="btn btn-primary">Câu tiếp theo</button>
+                <button id="submit-btn" class="btn btn-primary">Nộp bài</button>
+            </div>
+
+            <aside class="score-card">
+                <div><strong>Lưu ý:</strong> Điểm số sẽ được tổng hợp ở cuối bài. Mỗi câu trả lời đúng được tính 1 điểm, sai không bị trừ điểm.</div>
+                
+                <div id="result-summary" style="display:none; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border);">
+                    <h3 style="color: var(--primary); margin-bottom: 10px;">Kết quả bài làm</h3>
+                    <p id="summary-text" style="font-size: 1.1rem; font-weight: bold; margin-bottom: 15px;"></p>
+                    <button id="restart-btn" class="btn btn-secondary" style="margin-bottom: 25px;">🔄 Làm lại (Trộn đề mới)</button>
+                    <ul id="summary-list" class="result-list"></ul>
+                </div>
+            </aside>
+        </section>
+
+        <footer class="footer">
+            <div>Thiết kế giao diện bởi hệ thống luyện thi.</div>
+            <div class="badge">Hoạt động trên mọi thiết bị</div>
+        </footer>
+    </main>
+
+    <script>
+        // Dữ liệu câu hỏi gốc (Bạn dán danh sách câu hỏi của bạn vào đây)
+       const rawQuizData = [
+            {
+                question: `Theo Lênin những phát minh về khoa học tự nhiên cuối thế kỷ XIX đầu thế kỷ XX đã làm tiêu tan:`,
+                choices: [
+                    `Tiêu tan vật chất nói chung, quan điểm siêu hình về vật chất.`,
+                    `Tiêu tan dạng tồn tại cụ thể của vật chất, quan điểm siêu hình về vật chất.`,
+                    `Tiêu tan giới hạn hiểu biết trước đây về vật chất, quan điểm siêu hình về vật chất.`,
+                    `Tiêu tan quan niệm cho rằng vật chất là nguyên tử, quan điểm siêu hình về vật chất.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Quan điểm nào sau đây là sai với quan niệm về vật chất trong triết học Mác-Lênin:`,
+                choices: [
+                    `Vật chất là cái tồn tại khách quan bên ngoài ý thức và không phụ thuộc và ý thức.`,
+                    `Vật chất là cái gây nên cảm giác ở con người một cách trực tiếp hoặc gián tiếp.`,
+                    `Vật chất nói chung tồn tại tách rời với các dạng tồn tại cụ thể của vật chất.`,
+                    `Ý thức con người là sự phản ánh đối với vật chất, còn vật chất là cái được ý thức phản ánh.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Thuộc tính đặc trưng của vật chất theo quan niệm của triết học Mác - Lênin là:`,
+                choices: [
+                    `Là phạm trù triết học.`,
+                    `Là tồn tại khách quan, độc lập với ý thức con người.`,
+                    `Là tất cả những gì đem lại cho con người cảm giác.`,
+                    `Là toàn bộ thế giới khách quan.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Cái bàn, cái cơm, áo, gạo, tiền, nước, lửa, không khí…đều là:`,
+                choices: [
+                    `Những dạng tồn tại khác nhau của vật chất.`,
+                    `Vật chất.`,
+                    `Những vật dụng trong cuộc sống hàng ngày.`,
+                    `Những khái niệm do con người sáng tạo ra trong quá trình sản xuất.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Theo quan niệm của triết học Mác - Lênin, đáp án nào sau đây là sai:`,
+                choices: [
+                    `Vận động là phương thức tồn tại của vật chất.`,
+                    `Vận động là thuộc tính cố hữu của vật chất.`,
+                    `Vận động của vật chất là sự tự vận động.`,
+                    `Vận động của vật chất là do sự tác động từ các yếu tố bên ngoài.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Trường phái triết học cho rằng: không thể có vật chất không vận động và không thể có vận động ngoài vật chất là:`,
+                choices: [
+                    `Chủ nghĩa duy vật tự phát thời cổ đại.`,
+                    `Chủ nghĩa duy vật siêu hình.`,
+                    `Chủ nghĩa duy vật biện chứng.`,
+                    `Chủ nghĩa duy tâm.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Theo quan niệm của chủ nghĩa duy vật biện chứng, thế giới thống nhất ở:`,
+                choices: [
+                    `Tính vật chất.`,
+                    `Tính khách quan.`,
+                    `Tính hiện thực.`,
+                    `Tính độc lập.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Để phản ánh khái quát hiện thực khách quan và trao đổi tư tưởng con người cần có:`,
+                choices: [
+                    `Công cụ lao động.`,
+                    `Thị giác.`,
+                    `Bộ óc.`,
+                    `Ngôn ngữ.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Tìm đáp án sai theo quan điểm của chủ nghĩa duy vật biện chứng:`,
+                choices: [
+                    `Phản ánh là thuộc tính của mọi dạng vật chất.`,
+                    `Ý thức là hình thức phản ánh chỉ có ở con người.`,
+                    `Thuộc tính phản ánh cũng phát triển từ thấp đến cao, từ đơn giản đến phức tạp.`,
+                    `Ý thức là thuộc tính của một dạng vật chất.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Theo quan niệm của chủ nghĩa duy vật biện chứng, ý thức tác động đến đời sống hiện thực, thể hiện:`,
+                choices: [
+                    `Ý thức tự nó có thể làm thay đổi được hiện thực.`,
+                    `Ý thức tác động đến hiện thực thông qua hoạt động thực tiễn.`,
+                    `Ý thức tác động đến hiện thực thông qua hoạt động lý luận.`,
+                    `Ý thức sáng tạo ra toàn bộ hiện thực.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Yếu tố quan trọng nhất trong kết cấu của ý thức:`,
+                choices: [
+                    `Ý chí.`,
+                    `Niềm tin.`,
+                    `Tính cảm.`,
+                    `Tri thức.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Xác định câu trả lời đúng theo quan điểm của triết học duy vật biện chứng:`,
+                choices: [
+                    `Ý chí là yếu tố quan trọng nhất trong kết cấu của ý thức.`,
+                    `Ý thức có nguồn gốc tự nhiên và nguồn gốc xã hội.`,
+                    `Tình cảm là yếu tố quan trọng nhất trong kết cấu của ý thức.`,
+                    `Ý thức chỉ đạo mọi hành vi của con người.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Chọn câu trả lời đúng theo quan điểm của triết học Mác-Lênin:`,
+                choices: [
+                    `Ý thức có nguồn gốc từ một dạng vật chất giống như gan tiết ra mật.`,
+                    `Ý thức là hiện tượng bẩm sinh ở con người.`,
+                    `Ý thức được hình thành trực tiếp từ lao động.`,
+                    `Ý thức là quá trình tiến hóa cao của giới tự nhiên.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Bản chất của ý thức là:`,
+                choices: [
+                    `Là sự hồi tưởng lại kiếp trước.`,
+                    `Là sự mách bảo của thượng đế.`,
+                    `Là sự phản ánh hiện thực khách quan vào đầu óc con người một cách năng động và sáng tạo.`,
+                    `Là sự phản ánh nguyên vẹn cái bên ngoài.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Theo quan điểm của chủ nghĩa Mác-Lênin:`,
+                choices: [
+                    `Vật chất quyết định nội dung, bản chất và sự vận động, phát triển của ý thức.`,
+                    `Vật chất chỉ quyết định nội dung của ý thức, không quyết định sự vận động, phát triển của ý thức.`,
+                    `Vật chất quyết định sự vật động và bản chất của thức, không quyết định nội dung của ý thức.`,
+                    `Vật chất chỉ quyết định bản chất của ý thức, không quyết định sự vận động của ý thức.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Trong hoạt động thực tiễn của mình, trước hết con người phải dựa vào:`,
+                choices: [
+                    `Vật chất.`,
+                    `Ý thức.`,
+                    `Cả vật chất lẫn ý thức.`,
+                    `Tùy từng trường hợp cụ thể mà có thể là vật chất hoặc ý thức.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Phạm trù dùng để chỉ thời điểm mà tại đó sự thay đổi về lượng đã đủ để làm thay đổi căn bản chất của sự vật là:`,
+                choices: [
+                    `Độ.`,
+                    `Điểm nút.`,
+                    `Bước nhảy.`,
+                    `Chất.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Phép biện chứng duy vật là:`,
+                choices: [
+                    `Phép biện chứng được xác lập trên lập trường của chủ nghĩa duy vật.`,
+                    `Phép biện chứng của ý niệm tuyệt đối.`,
+                    `Phép biện chứng do Ăngghen sáng lập.`,
+                    `Phép biện chứng do V.I. Lênin sáng lập.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Biện chứng khách quan là:`,
+                choices: [
+                    `Là những quan niệm biện chứng tiên nghiệm, có trước kinh nghiệm.`,
+                    `Là biện chứng của bản thân thế giới.`,
+                    `Là biện chứng không thể nhận thức được về nó.`,
+                    `Là biện chứng của ý niệm tuyệt đối.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Cơ sở lý luận của quan điểm: Tôn trọng khách quan là:`,
+                choices: [
+                    `Mối quan hệ biện chứng giữa vật chất và ý thức.`,
+                    `Nguyên lý về mối liên hệ phổ biến.`,
+                    `Quy luật thống nhất và đấu tranh của các mặt đối lập.`,
+                    `Quy luật từ những sự biến đổi về lượng dẫn đến biến đổi về chất và ngược lại.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Quy luật được xem là “hạt nhân của phép biện chứng” là:`,
+                choices: [
+                    `Quy luật thống nhất và đấu tranh của các mặt đối lập.`,
+                    `Quy luật từ những sự biến đổi về lượng dẫn đến biến đổi về chất và ngược lại.`,
+                    `Quy luật phủ định của phủ định.`,
+                    `Quy luật đấu tranh giai cấp.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Phạm trù nói lên bước ngoặt của sự thay đổi về lượng đưa đến sự thay đổi về chất là:`,
+                choices: [
+                    `Độ.`,
+                    `Điểm nút.`,
+                    `Bước nhảy.`,
+                    `Đột biến.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Xác định quan niệm sai về nhận thức:`,
+                choices: [
+                    `Nhận thức là sự phản ánh hiện thực khách quan vào bộ óc con người một cách năng động, sáng tạo.`,
+                    `Nhận thức chỉ biết được hiện tượng bề ngoài chứ không thể nắm được bản chất bên trong của sự vật.`,
+                    `Nhận thức là hình ảnh chủ quan của thế giới khách quan.`,
+                    `Nhận thức là sự phản ánh hiện thực khách quan vào bộ óc con người thông qua thực tiễn.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Xác định quan niệm sai về thực tiễn:`,
+                choices: [
+                    `Thực tiễn là nguồn gốc của nhận thức.`,
+                    `Thực tiễn là động lực của nhận thức.`,
+                    `Thực tiễn là hoạt động vật chất và tinh thần của con người.`,
+                    `Thực tiễn là tiêu chuẩn của chân lý.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Xác định quan niệm sai về chân lý:`,
+                choices: [
+                    `Nội dung của chân lý có tính khách quan.`,
+                    `Chân lý bao giờ cũng cụ thể.`,
+                    `Chân lý là cái đưa lại lợi ích trực tiếp cho con người.`,
+                    `Chân lý không phải bao giờ cũng thuộc về số đông.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Thực tiễn là:`,
+                choices: [
+                    `Hoạt động của con người nhằm cải tạo tự nhiên và xã hội theo nhu cầu của con người ở mỗi giai đoạn lịch sử.`,
+                    `Hoạt động vật chất của con người nhằm cải tạo thế giới.`,
+                    `Hoạt động vật chất.`,
+                    `Hoạt động vật chất của con người nhằm cải tạo tự nhiên và xã hội theo nhu cầu của con người ở mỗi giai đoạn lịch sử.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Quan hệ giữa thực tiễn và nhận thức là:`,
+                choices: [
+                    `Nhận thức tồn tại độc lập với thực tiễn.`,
+                    `Thực tiễn chỉ là điểm khởi đầu của nhận thức.`,
+                    `Thực tiễn là điểm kết thúc của nhận thức.`,
+                    `Thực tiễn là điểm khởi đầu và cũng là điểm kết thúc của một vòng khâu nhận thức.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Chân lý là:`,
+                choices: [
+                    `Tri thức đúng và được đa số chấp nhận.`,
+                    `Tri thức phù hợp với thực tế.`,
+                    `Tri thức phù hợp với hiện thực.`,
+                    `Tri thức phù hợp với hiện thực và được thực tiễn kiểm nghiệm.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Chọn đáp án sai. Thực tiễn có vai trò như thế nào với nhận thức:`,
+                choices: [
+                    `Động lực của nhận thức.`,
+                    `Mục đích của nhận thức.`,
+                    `Nhận thức không cần có thực tiễn.`,
+                    `Nguồn gốc của nhận thức.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Phạm trù nói lên mối liên hệ bản chất, tất nhiên, phổ biến và lặp đi lặp lại giữa các sự vật, hiện tượng hay giữa các nhân tố, các thuộc tính, các mặt trong cùng một sự vật, hiện tượng được gọi là:`,
+                choices: [
+                    `Quy luật.`,
+                    `Vân động.`,
+                    `Phát triển.`,
+                    `Mặt đối lập.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Theo chủ nghĩa Mác-Lênin, phát triển là:`,
+                choices: [
+                    `Khuynh hướng chung của sự vận động của sự vật và hiện tượng.`,
+                    `Sự thay đổi về lượng trong quá trình vận động của vật chất.`,
+                    `Sự thay đổi về chất trong quá trình vận động của vật chất.`,
+                    `Vận động chung của sự vận động của sự vật và hiện tượng.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Phạm trù chỉ tính quy định vốn có của sự vật, là sự thống nhất hữu cơ của những thuộc tính, làm cho sự vật là nó chứ không phải cái khác là:`,
+                choices: [
+                    `Lượng.`,
+                    `Chất.`,
+                    `Độ.`,
+                    `Điểm nút.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Trong triết học Mác - Lênin, thuật ngữ “biện chứng” được dùng để chỉ:`,
+                choices: [
+                    `Nghệ thuật đàm thoại, tranh luận để đạt tới chân lý.`,
+                    `Mối liên hệ giữa các sự vật, hiện tượng.`,
+                    `Sự vận động của các sự vật, hiện tượng.`,
+                    `Những mối liên hệ, tương tác, chuyển hoá và vận động, phát triển theo quy luật của các sự vật, hiện tượng.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Quy luật vạch ra cách thức của sự phát triển là:`,
+                choices: [
+                    `Quy luật từ những sự thay đổi về lượng thành những sự thay đổi về chất và ngược lại.`,
+                    `Quy luật thống nhất và đấu tranh của các mặt đối lập.`,
+                    `Quy luật phủ định của phủ định.`,
+                    `Quy luật quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Theo quan điểm triết học, siêu hình là:`,
+                choices: [
+                    `Nhận thức đối tượng ở trạng thái cô lập, tách rời và giữa các mặt đối lập có ranh giới tuyệt đối.`,
+                    `Nhận thức đối tượng trong trạng thái vận động biến đổi, quy định ràng buộc lẫn nhau.`,
+                    `Nhận thức đối tượng trong các mối liên hệ với các đối tượng khác, trong khuynh hướng phát triển của đối tượng.`,
+                    `Nhận thức đối tượng ở trạng thái vận động; là sự biến đổi về lượng dẫn tới sự biến đổi về chất của đối tượng.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Theo quan điểm triết học, biện chứng là:`,
+                choices: [
+                    `Nhận thức đối tượng ở trạng thái cô lập, tách rời và giữa các mặt đối lập có ranh giới tuyệt đối.`,
+                    `Nhận thức đối tượng trong trạng thái vận động biến đổi, quy định ràng buộc lẫn nhau.`,
+                    `Nhận thức đối tượng trong các mối liên hệ với các đối tượng khác, trong sự tĩnh tại, không vận động.`,
+                    `Nhận thức đối tượng ở trạng thái tĩnh tại; nếu có sự biến đổi thì chỉ là sự biến đổi về số lượng, nguyên nhân của sự biến đổi nằm ở ngoài đối tượng.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Quy luật vạch ra nguồn gốc của sự phát triển là:`,
+                choices: [
+                    `Quy luật từ những sự thay đổi về lượng thành những sự thay đổi về chất và ngược lại.`,
+                    `Quy luật thống nhất và đấu tranh của các mặt đối lập.`,
+                    `Quy luật phủ định của phủ định.`,
+                    `Quy luật quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Quy luật vạch ra khuynh hướng, hình thức của sự phát triển là:`,
+                choices: [
+                    `Quy luật từ những sự thay đổi về lượng thành những sự thay đổi về chất và ngược lại.`,
+                    `Quy luật thống nhất và đấu tranh của các mặt đối lập.`,
+                    `Quy luật phủ định của phủ định.`,
+                    `Quy luật quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Phạm trù nói lên sự thống nhất, đấu tranh và chuyển hóa của các mặt đối lập được hiểu là:`,
+                choices: [
+                    `Mâu thuẫn biện chứng.`,
+                    `Phủ định biện chứng.`,
+                    `Phát triển.`,
+                    `Vận động.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Phát triển theo quan niệm của chủ nghĩa duy vật biện chứng được hiểu là:`,
+                choices: [
+                    `Phát triển là sự thay đổi thuần túy về mặt số lượng hay khối lượng của sự vật hiện tượng.`,
+                    `Phát triển là sự thay đổi vị trí của sự vật trong không gian, thời gian.`,
+                    `Phát triển không chỉ là sự thay đổi về số lượng và khối lượng mà còn là sự thay đổi về chất của sự vật hiện tượng.`,
+                    `Phát triển là sự vận động.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Chọn phương án đúng:`,
+                choices: [
+                    `Mỗi sự vật chỉ có một chất.`,
+                    `Mỗi sự vật có nhiều chất, thậm chí vô số chất.`,
+                    `Mọi sự biến đổi về lượng đều dẫn đến những biến đổi về chất.`,
+                    `Mọi sự thay đổi đều có thể được coi là bước nhảy.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Theo quan điểm của chủ nghĩa duy vật biện chứng, luận điểm nào sau đây là sai:`,
+                choices: [
+                    `Chân lý có tính khách quan.`,
+                    `Chân lý có tính tương đối.`,
+                    `Chân lý có tính cụ thể.`,
+                    `Chân lý có tính trừu tượng.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Độ được hiểu là:`,
+                choices: [
+                    `Khoảng giới hạn thay đổi về lượng chưa làm thay đổi về chất căn bản của sự vật.`,
+                    `Sự thay đổi về chất của sự vật do sự thay đổi về lượng của sự vật trước đó gây ra.`,
+                    `Thời điểm tại đó diễn ra sự thay đổi về chất của sự vật.`,
+                    `Khoảng giới hạn thay đổi về chất chưa làm thay đổi về lượng của sự vật.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Cơ sở lý luận của quan điểm toàn diện là:`,
+                choices: [
+                    `Nguyên lý về mối liên hệ phổ biến.`,
+                    `Nguyên lý về sự phát triển.`,
+                    `Quy luật phủ định của phủ định.`,
+                    `Quy luật mâu thuẫn.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Chất của sự vật là:`,
+                choices: [
+                    `Cấu trúc của sự vật.`,
+                    `Các thuộc tính của sự vật.`,
+                    `Tổng số các thuộc tính của sự vật.`,
+                    `Sự thống nhất hữu cơ giữa các thuộc tính cơ bản của sự vật.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Đấu tranh giữa các mặt đối lập là:`,
+                choices: [
+                    `Tương đối.`,
+                    `Tuyệt đối.`,
+                    `Không có cái gì là tuyệt đối cả.`,
+                    `Chỉ tuyệt đối khi đặt nó trong trường hợp cụ thể.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Theo quan điểm của triết học duy vật biện chứng về phát triển là:`,
+                choices: [
+                    `Phát triển của sự vật không có tính kế thừa.`,
+                    `Phát triển của sự vật có tính kế thừa, nhưng đó là sự kế thừa nguyên xi cái cũ hoặc lắp ghép từ cái cũ sang cái mới một cách máy móc về mặt hình thức.`,
+                    `Phát triển của sự vật có tính kế thừa, nhưng trên cơ sở có phê phán, chọn lọc, cải tạo và phát triển.`,
+                    `Phát triển của sự vật có tính kế thừa, nhưng là quá trình bằng phẳng liên tục theo đường thẳng đứng.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Mối quan hệ giữa “sự thống nhất và đấu tranh của các mặt đối lập” là:`,
+                choices: [
+                    `Không có “sự thống nhất của các mặt đối lập” thì vẫn có “sự đấu tranh của các mặt đối lập”.`,
+                    `Không có “sự đấu tranh của các mặt đối lập” thì vẫn có “sự thống nhất của các mặt đối lập”.`,
+                    `Sự thống nhất và đấu tranh của các mặt đối lập là không thể tách rời nhau. Không có “sự thống nhất của các mặt đối lập” thì cũng không có “sự đấu tranh của các mặt đối lập”.`,
+                    `Sự đấu tranh của các mặt đối lập vừa tương đối, vừa tuyệt đối.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Quan điểm toàn diện yêu cầu:`,
+                choices: [
+                    `Phải xem xét một số mối liên hệ của sự vật với các sự vật khác.`,
+                    `Trong các mối liên hệ phải nắm được mối liên hệ cơ bản, không cơ bản, mối liên hệ chủ yếu, thứ yếu…để thúc đẩy sự vật phát triển.`,
+                    `Phải xem xét tất cả các mặt, các mối liên hệ và các khâu trung gian của sự vật, đồng thời phải nắm được và đánh giá đúng vị trí, vai trò của từng mặt, từng mối liên hệ tồn tại trong sự vật.`,
+                    `Phải xem xét sự vật trong từng trường hợp, hoàn cảnh cụ thể.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Tiêu chuẩn để kiểm tra chân lý là:`,
+                choices: [
+                    `Lý thuyết khoa học.`,
+                    `Tri thức của con người.`,
+                    `Thực tiễn.`,
+                    `Dư luận xã hội.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Trong các hình thức của hoạt động thực tiễn, hình thức hoạt động cơ bản của thực tiễn là:`,
+                choices: [
+                    `Hoạt động đấu tranh giai cấp.`,
+                    `Hoạt động sản xuất vật chất.`,
+                    `Hoạt động thực nghiệm khoa học.`,
+                    `Hoạt động cải tạo xã hội.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Yếu tố của ý thức thể hiện nguồn động lực bên trong thôi thúc con người vượt qua khó khăn, thử thách gọi là:`,
+                choices: [
+                    `Tri thức.`,
+                    `Tình cảm.`,
+                    `Ý chí.`,
+                    `Tiềm thức.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Con đường biện chứng của quá trình nhận thức là:`,
+                choices: [
+                    `Từ cảm tính đến lý tính, từ lý tính đến hành động.`,
+                    `Từ hành động đến cảm tính, từ cảm tính đến tư duy trừu tượng.`,
+                    `Từ trực quan sinh động đến tư duy trừu tượng, từ tư duy trừu tượng đến hệ thống khái niệm.`,
+                    `Từ trực quan sinh động đến tư duy trừu tượng, từ tư duy trừu tượng đến thực tiễn.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Theo quan điểm của chủ nghĩa duy vật biện chứng, mối liên hệ giữa các sự vật có tính chất:`,
+                choices: [
+                    `Tính ngẫu nhiên, chủ quan, tính đa dạng và phong phú.`,
+                    `Tính khách quan, tính phổ biến, tính đa dạng và phong phú.`,
+                    `Tính khách quan, tính đặc thù, tính đa dạng và phong phú.`,
+                    `Tính khách quan, tính đa dạng và phong phú.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Nội dung cơ bản của mối quan hệ biện chứng giữa vật chất và ý thức là:`,
+                choices: [
+                    `Vật chất có trước, ý thức có sau, vật chất quyết định ý thức.`,
+                    `Ý thức có trước, vật chất có sau, ý thức quyết định vật chất.`,
+                    `Vật chất có trước, ý thức có sau, vật chất quyết định ý thức, ý thức có thể tác động trở lại vật chất thông qua hoạt động của con người.`,
+                    `Vật chất có trước, ý thức có sau, vật chất quyết định ý thức, ý thức không thể tác động trở lại vật chất.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Vận động là:`,
+                choices: [
+                    `Sự chuyển động của các vật thể trong không gian.`,
+                    `Sự chuyển hoá từ trạng thái này sang trạng thái khác của sự vật hiện tượng.`,
+                    `Sự thay đổi vị trí của các sự vật hiện tượng trong không gian, thời gian.`,
+                    `Mọi sự biến đổi nói chung của các sự vật hiện tượng trong không gian và thời gian.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Cơ sở lý luận của quan điểm phát huy tính năng động, sáng tạo là:`,
+                choices: [
+                    `Vật chất quyết định thức.`,
+                    `Nguyên lý về mối liên hệ phổ biến.`,
+                    `Ý thức tác động trở lại vật chất.`,
+                    `Quan hệ biện chứng giữa nhận thức và thực tiễn.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Tri thức của con người ngày càng đầy đủ hơn vì:`,
+                choices: [
+                    `Thế giới luôn vận động và ngày càng bộc lộ nhiều thuộc tính của nó.`,
+                    `Do thực tiễn của con người ngày càng trì trệ, lạc hậu.`,
+                    `Thế giới luôn đứng im và ngày không bộc lộ nhiều thuộc tính của nó.`,
+                    `Do trình độ nhận thức lạc hậu hơn thực tiễn.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Cơ sở lý luận của quan điểm lịch sử - cụ thể là:`,
+                choices: [
+                    `Nguyên lý vật chất quyết định ý thức.`,
+                    `Nguyên lý về mối liên hệ phổ biến.`,
+                    `Nguyên lý về sự tồn tại khách quan của thế giới vật chất.`,
+                    `Nguyên lý về tính đa dạng, phong phú của thế giới vật chất.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Cơ sở lý luận của quan điểm phát triển là:`,
+                choices: [
+                    `Nguyên lý về sự phát triển.`,
+                    `Nguyên lý về mối liên hệ phổ biến.`,
+                    `Nguyên lý về sự tồn tại khách quan của thế giới.`,
+                    `Nguyên lý ý thức tác động đến vật chất.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Cơ sở lý luận của quan điểm thống nhất lý luận và thực tiễn là:`,
+                choices: [
+                    `Nguyên lý về sự phát triển.`,
+                    `Nguyên lý về mối liên hệ phổ biến.`,
+                    `Lý luận về mối quan hệ biện chứng giữa vật chất và ý thức.`,
+                    `Lý luận về quan hệ biện chứng giữa nhận thức và thực tiễn.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Nguyên nhân của sự phát triển là:`,
+                choices: [
+                    `Đấu tranh của các mặt đối lập để giải quyết mâu thuẫn.`,
+                    `Sự thay đổi về lượng dẫn đến sự thay đổi về chất và ngược lại.`,
+                    `Quá trình phủ định cái cũ và sự ra đời của cái mới.`,
+                    `Sự phát triển không diễn ra theo quy luật khách quan.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Các nguyên lý cơ bản của phép biện chứng duy vật là:`,
+                choices: [
+                    `Nguyên lý về sự tồn tại khách quan của vật chất.`,
+                    `Nguyên lý về sự vận động và đứng im của các sự vật.`,
+                    `Nguyên lý về mối liên hệ phổ biến và sự phát triển.`,
+                    `Nguyên lý về tính liên tục và tính gián đoạn của thế giới vật chất.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Cơ sở lý luận của quan điểm toàn diện là:`,
+                choices: [
+                    `Nguyên lý về sự phát triển.`,
+                    `Nguyên lý về mối liên hệ phổ biến.`,
+                    `Nguyên lý về sự tồn tại khách quan của thế giới vật chất.`,
+                    `Nguyên lý về tính đa dạng, phong phú của thế giới vật chất.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Phạm trù chỉ tính quy định khách quan vốn có của sự vật, hiện tượng về quy mô, trình độ, nhịp điệu… của sự vận động, phát triển của sự vật, hiện tượng là:`,
+                choices: [
+                    `Lượng.`,
+                    `Chất.`,
+                    `Độ.`,
+                    `Điểm nút.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Phương thức tồn tại của vật chất là:`,
+                choices: [
+                    `Tiến hóa.`,
+                    `Phát triển.`,
+                    `Đồng hóa, dị hóa.`,
+                    `Vận động.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Ý nghĩa phương pháp luận của việc nghiên cứu mối quan hệ vật chất – ý thức:`,
+                choices: [
+                    `Phải xuất phát từ năng lực, ý chí của minh để xác định mục tiêu, kế hoạch; Đồng thời, Phát huy hiệu quả các nguồn lực vật chất.`,
+                    `Phải xuất phát từ thực tế khách quan, căn cứ vào khả năng, điều kiện vật chất để xây dựng mục tiêu, kế hoạch; Đồng thời, phát huy tính năng động chủ quan, ý chí, sáng tạo trong quá trình thực hiện.`,
+                    `Phải xuất phát từ hiện thực khách quan, tôn trọng và căn cứ vào khả năng thực tế để xây dựng mục tiêu, kế hoạch; Đồng thời phát huy hiệu quả điều kiện vật chất hiện có.`,
+                    `Phải xuất phát từ thực tế khách quan và ý chí, nghị lực để xây dựng mục tiêu, kế hoạch; Đồng thời phát huy tinh thần và hiệu quả sử dụng cơ sở vật chất.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Ý nghĩa phương pháp luận của việc nghiên cứu quy luật lượng – chất:`,
+                choices: [
+                    `Cần chủ động phát triển về chất để tăng khả năng tích lũy về lượng; Đồng thời, hoàn thiện lượng mới, bằng việc củng cố về chất.`,
+                    `Cần chủ động tích lũy về lượng để củng cố về chất; Đồng thời, hoàn thiện lượng mới bằng việc khai thác, huy động chất mới.`,
+                    `Cần chủ động tích lũy về lượng để tạo điều kiện phát triển về chất; Đồng thời, hoàn thiện chất mới bằng việc huy động, khai thác các nguồn lực để tích lũy về lượng.`,
+                    `Cần chủ động tích lũy lượng và chất để phát triển; Đồng thời, khai thác, huy động chất mới phù hợp với hoàn cảnh cụ thể.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Ý nghĩa phương pháp luận của việc nghiên cứu quy luật mâu thuẫn:`,
+                choices: [
+                    `Phải nhận thức đúng mâu thuẫn và giải quyết triệt để các mâu thuẫn; Đồng thời, quán triệt quan điểm biện chứng trong xem xét và giải quyết mâu thuẫn cho sự vật phát triển.`,
+                    `Phải phân loại mâu thuẫn, giải quyết kịp thời các mâu thuẫn; Đồng thời, quán triệt quan điểm duy vật lịch sử trong xem xét và giải quyết mâu thuẫn cho sự vật phát triển.`,
+                    `Phải hiểu đúng mâu thuẫn và giải quyết đồng bộ các loại mâu thuẫn; Đồng thời, quán triệt quan điểm thực tiễn trong xem xét và giải quyết mâu thuẫn cho sự vật phát triển.`,
+                    `Phải tôn trọng mâu thuẫn, nhận thức đúng và giải quyết hợp lý các mâu thuẫn; Đồng thời, quán triệt quan điểm toàn diện và lịch sử cụ thể trong xem xét và giải quyết mâu thuẫn cho sự vật phát triển.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Theo quan điểm triết học Mác – Lênin, khẳng định nào sau đây sai:`,
+                choices: [
+                    `Thế giới vật chất là vô cùng và vô tận.`,
+                    `Các bộ phận thế giới liên hệ với nhau, chuyển hóa lẫn nhau.`,
+                    `Thế giới thống nhất ở tính vật chất.`,
+                    `Thế giới thống nhất ở ý thức.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Theo quan điểm triết học Mác – Lênin, luận điểm nào sau đây sai:`,
+                choices: [
+                    `Sự vật nào cũng là sự thống nhất giữa chất và lượng.`,
+                    `Tính quy định về chất nào của sự vật cũng có tính quy định về lượng tương ứng.`,
+                    `Tính quy định về lượng nói lên mặt thường xuyên biến đổi của sự vật.`,
+                    `Tính quy định về chất không có tính ổn định.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Theo quan điểm triết học Mác – Lênin, luận điểm nào sau đây sai:`,
+                choices: [
+                    `CNDV (chủ nghĩa duy vật) thừa nhận nhận thức là sự phản ánh sáng tạo hiện thực khách quan vào trong đầu óc con người dựa trên cơ sở thực tiễn.`,
+                    `CNDV biện chứng thừa nhận nhận thức là quá trình phản ánh sáng tạo hiện thực khách quan vào trong đầu óc con người dựa trên cơ sở thực tiễn.`,
+                    `CNDV thừa nhận nhận thức là sự phản ánh hiện thực khách quan vào đầu óc con người.`,
+                    `CNDV biện chứng thừa nhận nhận thức là quá trình biện chứng xuất phát từ thực tiễn và quay về phục vụ thực tiễn.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Chủ nghĩa duy vật biện chứng khẳng định:`,
+                choices: [
+                    `Bản chất của thế giới là vật chất, tồn tại bởi ý thức, không ngừng phát triển.`,
+                    `Bản chất của thế giới là những vật thể tạo nên, vận động, biến đổi theo quy luật tự nhiên và xã hội.`,
+                    `Bản chất của thế giới là vật chất, tồn tại trong ý thức con người, tùy thuộc vào nhận thức của con người.`,
+                    `Bản chất của thế giới là vật chất, tồn tại khách quan, vĩnh viễn, vô tận, vô hạn.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Theo quan điểm triết học Mác – Lênin, luận điểm nào sau đây sai:`,
+                choices: [
+                    `Nguồn gốc trực tiếp quan trọng nhất quyết định sự ra đời và phát triển của ý thức là lao động, là thực tiễn xã hội.`,
+                    `Ý thức phản ánh hiện thực khách quan vào bộ óc con người thông qua lao động, ngôn ngữ và các quan hệ xã hội.`,
+                    `Ý thức là sản phẩm xã hội, là một hiện tượng xã hội.`,
+                    `Ý thức là hiện tượng cá nhân, vì nó tồn tại trong bộ óc của các con người cụ thể.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Luận điểm nào sau đây xuất phát từ nội dung quy luật từ sự thay đổi về lượng dẫn đến thay đổi về chất và ngược lại:`,
+                choices: [
+                    `Khi chất của sự vật có sự thay đổi đến độ nào đó thì lượng của sự vật cũng thay đổi, sự vật mới xuất hiện với chất mới và lượng mới thống nhất với nhau.`,
+                    `Chất của sự vật là cái dễ thay đổi hơn lượng của nó.`,
+                    `Khi lượng của sự vật có sự thay đổi đến một mức độ nào đó thì chất của sự vật mới thay đổi.`,
+                    `Khi lượng của sự vật thay đổi thì chất của sự vật cũng thay đổi theo, sự vật mới xuất hiện với chất mới và lượng mới thống nhất với nhau.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Theo quan điểm triết học Mác – Lênin, bản chất của ý thức là:`,
+                choices: [
+                    `Linh hồn.`,
+                    `Hình ảnh chủ quan về thế giới khách quan.`,
+                    `Tổng hợp những cảm giác.`,
+                    `Sự chụp lại thế giới khách quan để có hình ảnh nguyên vẹn về nó.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Ý nghĩa phương pháp luận của việc nghiên cứu nguyên lý về sự phát triển:`,
+                choices: [
+                    `Cần quán triệt quan điểm phát triển trong xem xét, đánh giá các sự vật hiện tượng; Phát triển để thúc đẩy tăng trưởng.`,
+                    `Cần quán triệt quan điểm phát triển trong hoạt động sản xuất vật chất, hoạt động chính trị xã hội và hoạt động thực nghiệm khoa học.`,
+                    `Cần quán triệt quan điểm phát triển trong nhận thức cũng như hoạt động thực tiễn; Tạo môi trường, điều kiện, cơ hội cho mọi đối tượng được phát triển.`,
+                    `Cần quán triệt quan điểm phát triển trong hoạt động sản xuất vật chất cũng như trong tư duy lý luận.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Quan hệ biện chứng giữa chân lý và thực tiễn:`,
+                choices: [
+                    `Chân lý là tri thức đúng sẽ quy định các mối quan hệ kinh tế - xã hội; Đồng thời, thông qua thực tế xã hội để điều chỉnh chân lý đó.`,
+                    `Chân lý là tri thức đúng sẽ tạo cơ sở cho hoạt động thực tiễn về kinh tế - xã hội; Đồng thời, hoạt động kinh tế - xã hội sẽ làm phong phú thêm chân lý đó.`,
+                    `Chân lý là tri thức đúng sẽ hướng dẫn hoạt động thực tiễn phát triển kinh tế - xã hội; Đồng thời, hoạt động kinh tế - xã hội sẽ kiểm nghiệm và hoàn thiện chân lý đó.`,
+                    `Chân lý là tri thức đúng được bắt nguồn từ ý thức thực tiễn trong đời sống kinh tế - xã hội; Đồng thời, hoạt động kinh tế - xã hội sẽ triển khai cụ thể chân lý đó.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Ý nghĩa phương pháp luận của việc nghiên cứu mối quan hệ thực tiễn và chân lý:`,
+                choices: [
+                    `Hiểu rõ chân lý (tri thức lý luận, chủ trương, chính sách đúng) để nhận thức tình hình thực tế; Đồng thời, hoàn thiện tình hình thực tế để bổ sung, hiểu rõ chân lý.`,
+                    `Hiểu rõ chân lý (tri thức lý luận, chủ trương, chính sách đúng) để phân tích đúng tình hình thực tế về kinh tế, xã hội; Đồng thời, đẩy mạnh hoạt động kinh tế, xã hội để hoàn thiện chân lý, tức chủ trương, chính sách đúng.`,
+                    `Hiểu rõ chân lý (tri thức lý luận, chủ trương, chính sách đúng) để nhận thức đúng thực tiễn kinh tế, xã hội; Đồng thời, tổng kết tri thức lý luận để kiểm nghiệm thực tiễn về kinh tế, xã hội đúng.`,
+                    `Hiểu rõ chân lý (tri thức lý luận, chủ trương, chính sách đúng ) để hướng dẫn, chỉ đạo hoạt động thực tiễn về kinh tế, xã hội; Đồng thời, tổng kết thực tiễn để kiểm nghiệm và hoàn thiện chân lý, tức chủ trương, chính sách đúng.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Cơ sở tạo nên mối liên hệ phổ biến là:`,
+                choices: [
+                    `Tính thống nhất vật chất của thế giới.`,
+                    `Chủ thể nhận thức khách thể.`,
+                    `Cảm giác của con người.`,
+                    `Tính thống nhất tinh thần của thế giới.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Khi đánh giá một con người, quan điểm toàn diện đòi hỏi:`,
+                choices: [
+                    `Phải đặc biệt nhấn mạnh một mặt nào đó, bỏ qua những mặt còn lại.`,
+                    `Phải xuất phát từ mục đích và lợi ích của họ mà đánh giá.`,
+                    `Phải đặt họ vào những điều kiện, thời đại của mình mà đánh giá.`,
+                    `Phải đặt họ trong những mối quan hệ với những người khác có thể ảnh hưởng đến sự phát triển của họ mà đánh giá.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Theo quan điểm của chủ nghĩa duy vật biện chứng, nguồn gốc trực tiếp và quan trọng nhất quyết định sự ra đời và phát triển của ý thức:`,
+                choices: [
+                    `Sự tác động của tự nhiên vào bộ óc người.`,
+                    `Lao động và ý thức.`,
+                    `Bộ não người và hoạt động của nó.`,
+                    `Lao động và ngôn ngữ.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Chọn đáp án sai. Trong hoạt động thực tế:`,
+                choices: [
+                    `Không cần tích luỹ về lượng mà có thể thay đổi luôn chất của sự vật.`,
+                    `Thay đổi chất của sự vật trên cơ sở tích luỹ về lượng.`,
+                    `Phải kiên quyết thực hiện bước nhảy khi đã tới điểm điển nút.`,
+                    `Phải chống tư tưởng rụt rè, bảo thủ.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Những hình thức (cấp độ) nhận thức cho phép đào sâu, tìm hiểu bản chất của sự vật:`,
+                choices: [
+                    `Nhận thức cảm tính, nhận thức khoa học, nhận thức lý luận.`,
+                    `Nhận thức lý tính, nhận thức khoa học, nhận thức lý luận.`,
+                    `Nhận thức lý tính, nhận thức thông thường, nhận thức cảm tính, nhận thức lý luận.`,
+                    `Nhận thức lý tính, nhận thức kinh nghiệm, nhận thức khoa học.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Theo quan điểm của chủ nghĩa duy vật biện chứng, luận điểm nào sau đây là sai:`,
+                choices: [
+                    `Nhận thức cảm tính gắn liền với thực tiễn.`,
+                    `Nhận thức cảm tính chưa phân biệt được cái bản chất với cái không bản chất.`,
+                    `Nhận thức cảm tính phản ánh sai sự vật.`,
+                    `Nhận thức cảm tính chưa phản ánh đầy đủ và sâu sắc sự vật.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Xác định quan niệm sai về mâu thuẫn và vai trò của mâu thuẫn:`,
+                choices: [
+                    `Sự liên hệ, tác động qua lại lẫn nhau giữa các mặt đối lập trong các sự vật là mâu thuẫn.`,
+                    `Mâu thuẫn vừa có tính khách quan vừa có tính phổ biến trong tự nhiên xã hội và tư duy.`,
+                    `Quy luật mâu thuẫn là hạt nhân của phép biện chứng duy vật, nó chỉ rõ nguồn gốc, động lực của sự phát triển.`,
+                    `Sự thống nhất, đấu tranh chuyển hoá giữa các mặt đối lập gọi là mâu thuẫn.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Quan hệ giữa chất với kết cấu của sự vật là:`,
+                choices: [
+                    `Chất bị quy định bởi kết cấu của sự vật.`,
+                    `Chất hoàn toàn độc lập với kết cấu của sự vật.`,
+                    `Tùy từng trường hợp thì chất có mối quan hệ với kết cấu của sự vật.`,
+                    `Chất hoàn toàn độc lập với kết cấu của sự vật.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Muốn có ý thức đúng thì chúng ta phải:`,
+                choices: [
+                    `Xuất phát từ thực tiễn khách quan.`,
+                    `Xuất phát từ nguyện vọng chủ quan.`,
+                    `Tự nghĩ ra rồi trao đổi với người khác.`,
+                    `Tham khảo ý kiến người khác.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Theo quan niệm của chủ nghĩa duy vật biện chứng, các mối liên hệ có vai trò đối với sự tồn tại và phát triển của sự vật là:`,
+                choices: [
+                    `Có vai trò khác nhau, nên chỉ cần biết một số mối liên hệ.`,
+                    `Có vai trò ngang bằng nhau.`,
+                    `Có vai trò khác nhau, cần phải xem xét mọi mối liên hệ.`,
+                    `Có vai trò ngang bằng nhau, nên chỉ cần xem xét một mối liên hệ.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Quan điểm nào cho rằng thế giới vô cơ, thế giới sinh vật và xã hội loài người là 3 lĩnh vực hoàn toàn khác biệt nhau, không quan hệ gì với nhau:`,
+                choices: [
+                    `Quan điểm duy vật siêu hình.`,
+                    `Quan điểm duy vật biện chứng.`,
+                    `Quan điểm duy tâm khách quan.`,
+                    `Quan điểm duy tâm chủ quan.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Quan điểm nào cho rằng tồn tại là sự phức hợp của những cảm giác:`,
+                choices: [
+                    `Quan điểm duy vật siêu hình`,
+                    `Quan điểm duy vật biện chứng.`,
+                    `Quan điểm duy tâm khách quan.`,
+                    `Quan điểm duy tâm chủ quan.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Quan điểm nào cho rằng bản chất thế giới là Ý niệm, vạn vật trong thế giới, kể cả con người chỉ là hình bóng của Ý niệm:`,
+                choices: [
+                    `Quan điểm duy vật siêu hình.`,
+                    `Quan điểm duy vật biện chứng.`,
+                    `Quan điểm duy tâm khách quan.`,
+                    `Quan điểm duy tâm chủ quan.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Kết cấu của ý thức bao gồm:`,
+                choices: [
+                    `Bộ não người; thế giới khách quan; các giác quan.`,
+                    `Tri thức; thực tiễn; bộ não người.`,
+                    `Tri thức; tình cảm; ý chí.`,
+                    `Ý chí; nghị lực; tình cảm.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Theo quan điểm triết học mácxít, yếu tố cơ bản và cốt lõi trong kết cấu của ý thức là:`,
+                choices: [
+                    `Niềm tin, ý chí.`,
+                    `Tình cảm.`,
+                    `Tri thức.`,
+                    `Lý trí.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Vai trò của vật chất đối với ý thức:`,
+                choices: [
+                    `Vật chất có trước ý thức; hình thành từ ý thức và quyết định ý thức.`,
+                    `Vật chất có trước ý thức; là nguồn gốc của ý thức và quyết định ý thức.`,
+                    `Vật chất có trước ý thức; là sản phẩm của ý thức và tùy thuộc vào ý thức.`,
+                    `Vật chất có trước ý thức; là cái tạo nên ý thức và tồn tại trong ý thức.`
+                ],
+                answer: 1
+            },
+            {
+                question: `Trong mối quan hệ giữa vật chất và ý thức, ý thức có vai trò:`,
+                choices: [
+                    `Tác động đến vật chất thông qua hoạt động thực tiễn của con người.`,
+                    `Có khả năng tự chuyển thành hình thức vật chất nhất định để tác động vào hình thức vật chất khác.`,
+                    `Tác động trực tiếp đến vật chất.`,
+                    `Không có vai trò đối với vật chất, vì hoàn toàn phụ thuộc vào vật chất.`
+                ],
+                answer: 0
+            },
+            {
+                question: `Phép biện chứng duy vật là:`,
+                choices: [
+                    `Là khoa học về sự vận động, phát triển của các sự vật, hiện tượng trong tự nhiên, xã hội và tư duy.`,
+                    `Là khoa học về sự vận động, phát triển của sự vật, hiện tượng trong tự nhiên và xã hội.`,
+                    `Là khoa học về những quy luật phổ biến của sự vận động và sự phát triển của tự nhiên, của xã hội loài người và của tư duy.`,
+                    `Là khoa học nghiên cứu về sự vận động của giới tự nhiên một cách biện chứng.`
+                ],
+                answer: 2
+            },
+            {
+                question: `Đặc trưng cơ bản của phép biện chứng duy vật là:`,
+                choices: [
+                    `Được xác lập trên nền tảng của thế giới quan duy vật khoa học; và sự thống nhất giữa nội dung thế giới quan (duy vật biện chứng) và phương pháp luận (biện chứng duy vật).`,
+                    `Được xác lập trên nền tảng thế giới quan biện chứng; và sự thống nhất giữa thế giới quan (duy vật) và phương pháp luận (tư duy biện chứng).`,
+                    `Được xác lập trên nền tảng thế giới quan duy vật biện chứng; và sự thống nhất giữa nội dung (biện chứng khách quan) và phương pháp luận (biện chứng chủ quan).`,
+                    `Được xác lập trên nền tảng thế giới quan tư duy biện chứng; và sự thống nhất giữa nội dung (thế giới khách quan) và phương pháp luận (ý thức chủ quan).`
+                ],
+                answer: 0
+            },
+            {
+                question: `Theo quan điểm triết học Mác – Lênin: Mối liên hệ là dùng để chỉ:`,
+                choices: [
+                    `Sự quy định của ý chí con người đối với sự vật, hiện tượng tồn tại khách quan.`,
+                    `Sự quy định, sự tác động giữa các mặt trong cùng một sự vật, hiện tượng.`,
+                    `Sự tác động giữa các các sự vật, hiện tượng với nhau còn trong bản thân sự vật hiện tượng không có mối liên hệ.`,
+                    `Sự quy định, sự tác động và chuyển hóa lẫn nhau giữa các sự vật, hiện tượng trong thế giới.`
+                ],
+                answer: 3
+            },
+            {
+                question: `Tính chất của mâu thuẫn biện chứng là:`,
+                choices: [
+                    `Tính khách quan, tính lịch sử và tính vĩnh cửu.`,
+                    `Tính khách quan, tính tuyệt đối và tính cụ thể.`,
+                    `Tính khách quan, tính phổ biến và tính đa dạng, phong phú.`,
+                    `Tính tuyệt đối, tính tương đối và tính vận động, phát triển.`
+                ],
+                answer: 2
+            }
+        ];
+
+        let quizData = [];
+        let currentQuestion = 0;
+        let answers = [];
+
+        // Elements
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const startBtn = document.getElementById('start-quiz-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        
+        const statusQuestion = document.getElementById('status-question');
+        const questionNumber = document.getElementById('question-number');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const progressFill = document.getElementById('progress-fill');
+        const resultSummary = document.getElementById('result-summary');
+        const summaryText = document.getElementById('summary-text');
+        const summaryList = document.getElementById('summary-list');
+
+        document.getElementById('question-count-badge').textContent = `${rawQuizData.length} câu hỏi`;
+
+        // Thuật toán trộn mảng (Fisher-Yates Shuffle)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // Bắt đầu bài thi và áp dụng xáo trộn
+        function initQuiz() {
+            // Copy dữ liệu gốc để không làm hỏng data chuẩn
+            quizData = JSON.parse(JSON.stringify(rawQuizData));
+
+            const isShuffleQuestions = document.getElementById('shuffle-questions').checked;
+            const isShuffleChoices = document.getElementById('shuffle-choices').checked;
+
+            // Đảo đáp án bên trong từng câu
+            if (isShuffleChoices) {
+                quizData.forEach(q => {
+                    const correctAnswerText = q.choices[q.answer]; // Lưu lại text của đáp án đúng
+                    shuffleArray(q.choices); // Đảo lộn các đáp án
+                    q.answer = q.choices.indexOf(correctAnswerText); // Tìm lại index mới của đáp án đúng
+                });
+            }
+
+            // Đảo lộn thứ tự câu hỏi
+            if (isShuffleQuestions) {
+                shuffleArray(quizData);
+            }
+
+            // Reset trạng thái làm bài
+            answers = Array(quizData.length).fill(null);
+            currentQuestion = 0;
+
+            // Chuyển màn hình
+            startScreen.style.display = 'none';
+            resultSummary.style.display = 'none';
+            quizScreen.style.display = 'grid';
+            
+            renderQuestion(currentQuestion);
+        }
+
+        function renderQuestion(index) {
+            const item = quizData[index];
+            statusQuestion.textContent = `Câu ${index + 1} / ${quizData.length}`;
+            questionNumber.textContent = `Câu hỏi ${index + 1}`;
+            questionText.textContent = item.question;
+            progressFill.style.width = `${((index) / quizData.length) * 100}%`;
+            optionsContainer.innerHTML = '';
+
+            // Kiểm tra xem câu này đã được người dùng chọn đáp án chưa
+            const hasAnswered = answers[index] !== null;
+
+            item.choices.forEach((choice, optionIndex) => {
+                const label = document.createElement('label');
+                label.className = 'option';
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = 'choice';
+                input.value = optionIndex;
+                
+                // Nếu đã trả lời rồi thì khóa các nút lại và hiện màu
+                if (hasAnswered) {
+                    input.disabled = true; // Khóa không cho đổi đáp án
+                    input.style.cursor = 'not-allowed';
+                    label.style.cursor = 'default';
+                    
+                    if (answers[index] === optionIndex) {
+                        input.checked = true;
+                    }
+
+                    // HIỂN THỊ MÀU ĐÁP ÁN
+                    if (optionIndex === item.answer) {
+                        // Bôi xanh đáp án đúng
+                        label.style.borderColor = 'rgba(34, 197, 94, 0.6)';
+                        label.style.background = 'rgba(34, 197, 94, 0.15)';
+                    } else if (answers[index] === optionIndex) {
+                        // Bôi đỏ đáp án người dùng chọn sai
+                        label.style.borderColor = 'rgba(251, 113, 133, 0.6)';
+                        label.style.background = 'rgba(251, 113, 133, 0.15)';
+                    }
+                }
+
+                input.addEventListener('change', () => {
+                    if (!hasAnswered) {
+                        answers[index] = optionIndex; // Lưu đáp án
+                        renderQuestion(index); // Load lại giao diện câu này để hiện màu ngay lập tức
+                    }
+                });
+
+                const span = document.createElement('span');
+                span.className = 'option-label';
+                span.textContent = choice;
+                label.appendChild(input);
+                label.appendChild(span);
+                optionsContainer.appendChild(label);
+            });
+
+            prevBtn.disabled = index === 0;
+            
+            // Xử lý ẩn hiện nút Tiếp theo / Nộp bài
+            if (index === quizData.length - 1) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'block';
+            } else {
+                nextBtn.style.display = 'block';
+                submitBtn.style.display = 'none';
+            }
+        }
+
+        function showResults() {
+            let correctCount = 0;
+            quizData.forEach((item, index) => {
+                if (answers[index] === item.answer) correctCount++;
+            });
+
+            resultSummary.style.display = 'block';
+            summaryText.textContent = `Bạn đã trả lời đúng ${correctCount} / ${quizData.length} câu. ${correctCount >= quizData.length * 0.7 ? 'Rất tuyệt vời!' : 'Hãy cố gắng ôn tập thêm nhé.'}`;
+            summaryList.innerHTML = '';
+
+            quizData.forEach((item, index) => {
+                const selected = answers[index];
+                const correctIndex = item.answer;
+                const resultItem = document.createElement('li');
+                resultItem.className = 'result-item ' + (selected === correctIndex ? 'correct' : 'wrong');
+                
+                const title = document.createElement('div');
+                title.className = 'result-title';
+                title.textContent = `Câu ${index + 1}: ${item.question}`;
+                
+                const status = document.createElement('div');
+                status.className = 'result-status';
+                
+                if (selected === null) {
+                    status.innerHTML = `✗ Bạn chưa chọn đáp án.<br>=> Đáp án đúng: <strong>${item.choices[correctIndex]}</strong>`;
+                } else if (selected === correctIndex) {
+                    status.innerHTML = `✓ Bạn đã trả lời đúng.`;
+                } else {
+                    status.innerHTML = `✗ Trả lời sai.<br>Bạn đã chọn: <em>${item.choices[selected]}</em><br>=> Đáp án đúng: <strong>${item.choices[correctIndex]}</strong>`;
+                }
+                
+                resultItem.appendChild(title);
+                resultItem.appendChild(status);
+                summaryList.appendChild(resultItem);
+            });
+            
+            // Cập nhật thanh tiến trình đầy đủ
+            progressFill.style.width = '100%';
+            statusQuestion.textContent = `Kết thúc bài thi`;
+            
+            // Vô hiệu hóa nút prev/next/submit sau khi nộp
+            prevBtn.disabled = true;
+            nextBtn.disabled = true;
+            submitBtn.disabled = true;
+
+            resultSummary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Event Listeners
+        startBtn.addEventListener('click', initQuiz);
+        
+        restartBtn.addEventListener('click', () => {
+            quizScreen.style.display = 'none';
+            startScreen.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                currentQuestion -= 1;
+                renderQuestion(currentQuestion);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion += 1;
+                renderQuestion(currentQuestion);
+            }
+        });
+
+        submitBtn.addEventListener('click', showResults);
+
+    </script>
+</body>
+</html>
